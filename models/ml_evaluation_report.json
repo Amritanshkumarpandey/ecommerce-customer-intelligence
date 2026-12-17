@@ -1,0 +1,221 @@
+{
+  "dataset_rows": 42370,
+  "train_rows": 33896,
+  "test_rows": 8474,
+  "class_distribution": {
+    "positive": 27895,
+    "negative": 10861,
+    "neutral": 3614
+  },
+  "selection_metric": "macro_f1",
+  "best_model": "logistic_regression",
+  "models": {
+    "logistic_regression": {
+      "accuracy": 0.8056,
+      "macro_precision": 0.6658,
+      "macro_recall": 0.7031,
+      "macro_f1": 0.6742,
+      "weighted_f1": 0.8256,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          1793,
+          325,
+          54
+        ],
+        [
+          250,
+          317,
+          156
+        ],
+        [
+          215,
+          647,
+          4717
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.7940655447298495,
+          "recall": 0.8255064456721916,
+          "f1-score": 0.8094808126410835,
+          "support": 2172.0
+        },
+        "neutral": {
+          "precision": 0.24592707525213345,
+          "recall": 0.4384508990318119,
+          "f1-score": 0.31510934393638174,
+          "support": 723.0
+        },
+        "positive": {
+          "precision": 0.9573777146336513,
+          "recall": 0.8454920236601542,
+          "f1-score": 0.8979630687226346,
+          "support": 5579.0
+        },
+        "accuracy": 0.805640783573283,
+        "macro avg": {
+          "precision": 0.6657901115385447,
+          "recall": 0.7031497894547192,
+          "f1-score": 0.6741844084333666,
+          "support": 8474.0
+        },
+        "weighted avg": {
+          "precision": 0.8548177848125639,
+          "recall": 0.805640783573283,
+          "f1-score": 0.8255549139870211,
+          "support": 8474.0
+        }
+      },
+      "train_seconds": 2.001,
+      "test_inference_seconds": 0.1328
+    },
+    "multinomial_nb": {
+      "accuracy": 0.8525,
+      "macro_precision": 0.6912,
+      "macro_recall": 0.6173,
+      "macro_f1": 0.582,
+      "weighted_f1": 0.8169,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          1968,
+          1,
+          203
+        ],
+        [
+          364,
+          3,
+          356
+        ],
+        [
+          323,
+          3,
+          5253
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.7412429378531074,
+          "recall": 0.9060773480662984,
+          "f1-score": 0.8154133001864512,
+          "support": 2172.0
+        },
+        "neutral": {
+          "precision": 0.42857142857142855,
+          "recall": 0.004149377593360996,
+          "f1-score": 0.00821917808219178,
+          "support": 723.0
+        },
+        "positive": {
+          "precision": 0.903819683413627,
+          "recall": 0.9415665889944435,
+          "f1-score": 0.9223070845404266,
+          "support": 5579.0
+        },
+        "accuracy": 0.8524899693179137,
+        "macro avg": {
+          "precision": 0.6912113499460544,
+          "recall": 0.6172644382180342,
+          "f1-score": 0.5819798542696898,
+          "support": 8474.0
+        },
+        "weighted avg": {
+          "precision": 0.8216009933489162,
+          "recall": 0.8524899693179137,
+          "f1-score": 0.8169189731424873,
+          "support": 8474.0
+        }
+      },
+      "train_seconds": 0.875,
+      "test_inference_seconds": 0.1301
+    },
+    "linear_svc": {
+      "accuracy": 0.8344,
+      "macro_precision": 0.6542,
+      "macro_recall": 0.656,
+      "macro_f1": 0.6545,
+      "weighted_f1": 0.8313,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          1794,
+          223,
+          155
+        ],
+        [
+          279,
+          163,
+          281
+        ],
+        [
+          228,
+          237,
+          5114
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.7796610169491526,
+          "recall": 0.8259668508287292,
+          "f1-score": 0.8021462105969148,
+          "support": 2172.0
+        },
+        "neutral": {
+          "precision": 0.26163723916532905,
+          "recall": 0.22544951590594745,
+          "f1-score": 0.24219910846953938,
+          "support": 723.0
+        },
+        "positive": {
+          "precision": 0.9214414414414415,
+          "recall": 0.9166517297006632,
+          "f1-score": 0.9190403450444784,
+          "support": 5579.0
+        },
+        "accuracy": 0.8344347415624263,
+        "macro avg": {
+          "precision": 0.6542465658519744,
+          "recall": 0.65602269881178,
+          "f1-score": 0.6544618880369776,
+          "support": 8474.0
+        },
+        "weighted avg": {
+          "precision": 0.8288068509006248,
+          "recall": 0.8344347415624263,
+          "f1-score": 0.8313308484591835,
+          "support": 8474.0
+        }
+      },
+      "train_seconds": 2.205,
+      "test_inference_seconds": 0.1253
+    }
+  },
+  "huggingface_comparison": {
+    "sample_size": 1501,
+    "model_agreement_pct": 64.89,
+    "sklearn_inference_seconds": 0.0247,
+    "sklearn_vs_proxy_labels": {
+      "accuracy": 0.8681,
+      "macro_f1": 0.7835
+    },
+    "huggingface_vs_proxy_labels": {
+      "accuracy": 0.6722,
+      "macro_f1": 0.4819
+    },
+    "caveat": "Proxy labels come from 1-5 star ratings. Scikit-learn was trained on Olist proxy labels, whereas Hugging Face was not; independent human annotation is required to measure true text-sentiment accuracy."
+  },
+  "proxy_label_note": "Labels derived from review_score (1-2: negative, 3: neutral, 4-5: positive). Not independent human sentiment annotations."
+}

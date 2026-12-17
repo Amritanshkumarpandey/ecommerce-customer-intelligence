@@ -1,0 +1,31 @@
+"""Integration and Streamlit AppTest smoke tests."""
+
+import importlib
+from pathlib import Path
+from streamlit.testing.v1 import AppTest
+
+
+def test_all_project_modules_importable() -> None:
+    """Ensure every core module and Streamlit app imports without errors."""
+    module_names = [
+        "src.data_processing",
+        "src.sql_analytics",
+        "src.sentiment_analysis",
+        "src.ml_model",
+        "app",
+    ]
+    for mod_name in module_names:
+        mod = importlib.import_module(mod_name)
+        assert mod is not None
+
+
+def test_streamlit_app_renders_without_exception() -> None:
+    """Boot app.py via Streamlit AppTest and verify Executive Overview renders cleanly."""
+    if not Path("data/processed/orders_master.parquet").exists():
+        return
+    app_path = Path(__file__).resolve().parent.parent / "app.py"
+    at = AppTest.from_file(app_path, default_timeout=30)
+    at.run()
+    assert not at.exception
+    assert len(at.title) >= 1
+    assert "Olist" in at.title[0].value

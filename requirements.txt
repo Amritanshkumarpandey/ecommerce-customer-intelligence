@@ -1,0 +1,20 @@
+# Core Data & Numerical Computing
+pandas>=2.2.0
+numpy>=1.26.0
+
+# SQL Analytics
+duckdb>=1.0.0
+
+# Machine Learning & NLP
+scikit-learn>=1.4.0
+transformers>=4.40.0
+torch>=2.2.0
+sentencepiece>=0.2.0
+
+# Dashboard & Visualization
+streamlit>=1.35.0
+plotly>=5.22.0
+
+# Notebooks & Testing
+jupyter>=1.0.0
+pytest>=8.0.0
