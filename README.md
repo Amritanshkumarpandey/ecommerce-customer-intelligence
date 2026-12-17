@@ -64,7 +64,7 @@ ecommerce-customer-intelligence/
 ├── models/                   # Persisted Scikit-learn pipeline, TF-IDF & JSON report
 ├── notebooks/
 │   └── exploratory_analysis.ipynb
-├── screenshots/              # Dashboard screenshots (added in Phase 8)
+├── screenshots/              # 10 genuine Streamlit dashboard screenshots
 ├── src/
 │   ├── __init__.py
 │   ├── data_processing.py    # Phase 2: ETL & feature engineering
@@ -189,5 +189,7 @@ streamlit run app.py --server.headless true
 
 ## 15. Author & License
 
-- **Author:** BTech Data Science & AI Portfolio Project (Built with Python 3.12, DuckDB, Hugging Face Transformers, Scikit-learn, and Streamlit)
-- **License:** [MIT License](LICENSE)
+- **Author:** Amritansh Kumar Pandey
+- **Professional Focus:** Data Science | Data Engineering | AI/ML
+- **Technologies:** Python 3.12, Pandas, NumPy, DuckDB, Hugging Face Transformers, Scikit-learn, Streamlit, and Plotly
+- **License:** MIT License — This project is open-source under the MIT License. See the [LICENSE](LICENSE) file for details.
