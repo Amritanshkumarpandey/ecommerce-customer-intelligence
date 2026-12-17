@@ -1,6 +1,7 @@
 """Integration and Streamlit AppTest smoke tests."""
 
 import importlib
+import re
 from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
@@ -38,3 +39,13 @@ def test_dashboard_uses_brl_currency_consistently() -> None:
     )
     assert "R$" in app_text
     assert "₹" not in app_text
+
+
+def test_readme_screenshot_paths_exist() -> None:
+    """Verify every screenshot image embedded in README.md exists on disk."""
+    root = Path(__file__).resolve().parent.parent
+    readme_text = (root / "README.md").read_text(encoding="utf-8")
+    image_paths = re.findall(r"!\[[^\]]*\]\((screenshots/[^)]+)\)", readme_text)
+    assert len(image_paths) == 10
+    for rel_path in image_paths:
+        assert (root / rel_path).is_file(), f"Missing screenshot: {rel_path}"

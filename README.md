@@ -64,7 +64,7 @@ ecommerce-customer-intelligence/
 ├── models/                   # Persisted Scikit-learn pipeline, TF-IDF & JSON report
 ├── notebooks/
 │   └── exploratory_analysis.ipynb
-├── screenshots/              # 10 genuine Streamlit dashboard screenshots
+├── screenshots/              # 10 genuine Streamlit dashboard screenshots (organized by section)
 ├── src/
 │   ├── __init__.py
 │   ├── data_processing.py    # Phase 2: ETL & feature engineering
@@ -127,21 +127,21 @@ ecommerce-customer-intelligence/
 ![Executive Overview](screenshots/01_executive_overview.png)
 
 ### Sales & Business Analytics
-![Sales Analytics](screenshots/02_01_sales_analytics.png)
-![Payment and State Analysis](screenshots/02_02_payment_and_state_analysis.png)
+![Sales Analytics](screenshots/02_sales_analytics/02_01_sales_analytics.png)
+![Payment and State Analysis](screenshots/02_sales_analytics/02_02_payment_and_state_analysis.png)
 
 ### Customer Sentiment Intelligence
-![Customer Sentiment 1](screenshots/03_01_customer_sentiment.png)
-![Customer Sentiment 2](screenshots/03_02_customer_sentiment.png)
+![Customer Sentiment 1](screenshots/03_customer_sentiment/03_01_customer_sentiment.png)
+![Customer Sentiment 2](screenshots/03_customer_sentiment/03_02_customer_sentiment.png)
 
 ### Machine Learning Insights
-![Machine Learning 1](screenshots/04_01_machine_learning.png)
-![Machine Learning 2](screenshots/04_02_machine_learning.png)
+![Machine Learning 1](screenshots/04_machine_learning/04_01_machine_learning.png)
+![Machine Learning 2](screenshots/04_machine_learning/04_02_machine_learning.png)
 
 ### Customer Review Explorer
-![Review Explorer 1](screenshots/05_01_review_explorer.png)
-![Review Explorer 2](screenshots/05_02_review_explorer.png)
-![Review Explorer 3](screenshots/05_03_review_explorer.png)
+![Review Explorer 1](screenshots/05_customer_review_explorer/05_01_review_explorer.png)
+![Review Explorer 2](screenshots/05_customer_review_explorer/05_02_review_explorer.png)
+![Review Explorer 3](screenshots/05_customer_review_explorer/05_03_review_explorer.png)
 
 ---
 

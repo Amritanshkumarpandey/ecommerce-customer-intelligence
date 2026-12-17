@@ -245,6 +245,9 @@ def render_sales_analytics(
             title="Payment Value Share by Payment Type (R$)",
             labels={"payment_type": "Payment Type", "total_revenue": "Payment Value (R$)"},
         )
+        fig_pay.update_traces(
+            hovertemplate="<b>%{label}</b><br>Payment Value: R$ %{value:,.2f}<br>Share: %{percent}<extra></extra>"
+        )
         st.plotly_chart(fig_pay, use_container_width=True)
 
     with col4:
