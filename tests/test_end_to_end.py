@@ -29,3 +29,12 @@ def test_streamlit_app_renders_without_exception() -> None:
     assert not at.exception
     assert len(at.title) >= 1
     assert "Olist" in at.title[0].value
+
+
+def test_dashboard_uses_brl_currency_consistently() -> None:
+    """Verify app.py uses R$ consistently and does not contain misleading ₹ labels."""
+    app_text = (Path(__file__).resolve().parent.parent / "app.py").read_text(
+        encoding="utf-8"
+    )
+    assert "R$" in app_text
+    assert "₹" not in app_text

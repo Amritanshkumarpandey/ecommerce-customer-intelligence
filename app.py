@@ -136,7 +136,7 @@ def filter_sentiment_dataframe(
 
 
 def render_executive_overview(
-    filtered_orders: pd.DataFrame, total_reviews_count: int, currency_symbol: str = "₹"
+    filtered_orders: pd.DataFrame, total_reviews_count: int
 ) -> None:
     """Section A: Executive Overview KPIs and monthly revenue/order trends."""
     st.header("Executive Overview")
@@ -150,11 +150,17 @@ def render_executive_overview(
     total_cust = int(filtered_orders["customer_unique_id"].nunique())
 
     c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("Total Revenue", f"{currency_symbol} {total_rev:,.2f}")
+    c1.metric("Total Revenue (R$)", f"R$ {total_rev:,.2f}")
     c2.metric("Total Orders", f"{total_ord:,}")
-    c3.metric("Average Order Value", f"{currency_symbol} {aov:,.2f}")
+    c3.metric("Average Order Value (R$)", f"R$ {aov:,.2f}")
     c4.metric("Total Customers", f"{total_cust:,}")
     c5.metric("Total Reviews", f"{total_reviews_count:,}")
+
+    st.caption(
+        "Monetary values are in Brazilian Reais (R$). "
+        "Average Order Value (AOV) = Total Payment Value / Unique Orders. "
+        "Payments are pre-aggregated per order_id to prevent double-counting."
+    )
 
     monthly = (
         filtered_orders.groupby("purchase_year_month", as_index=False)
@@ -171,13 +177,14 @@ def render_executive_overview(
             monthly,
             x="purchase_year_month",
             y="total_revenue",
-            title=f"Monthly Revenue Trend ({currency_symbol})",
+            title="Monthly Revenue Trend (R$)",
             markers=True,
             labels={
                 "purchase_year_month": "Month",
-                "total_revenue": f"Revenue ({currency_symbol})",
+                "total_revenue": "Revenue (R$)",
             },
         )
+        fig_rev.update_yaxes(tickprefix="R$ ")
         st.plotly_chart(fig_rev, use_container_width=True)
     with col_right:
         fig_ord = px.bar(
@@ -191,7 +198,7 @@ def render_executive_overview(
 
 
 def render_sales_analytics(
-    sql_data: dict[str, pd.DataFrame], status_label: str, currency_symbol: str = "₹"
+    sql_data: dict[str, pd.DataFrame], status_label: str
 ) -> None:
     """Section B: DuckDB SQL Business Analytics."""
     st.header(f"Sales & Business Analytics (DuckDB SQL — {status_label})")
@@ -204,12 +211,13 @@ def render_sales_analytics(
             x="category_revenue",
             y="category",
             orientation="h",
-            title=f"Top 10 Product Categories by Revenue ({currency_symbol})",
+            title="Top 10 Product Categories by Revenue (R$)",
             labels={
-                "category_revenue": f"Revenue ({currency_symbol})",
+                "category_revenue": "Revenue (R$)",
                 "category": "Category",
             },
         )
+        fig_cat_rev.update_xaxes(tickprefix="R$ ")
         fig_cat_rev.update_layout(yaxis={"categoryorder": "total ascending"})
         st.plotly_chart(fig_cat_rev, use_container_width=True)
 
@@ -234,7 +242,8 @@ def render_sales_analytics(
             names="payment_type",
             values="total_revenue",
             hole=0.45,
-            title="Revenue Share by Payment Type",
+            title="Payment Value Share by Payment Type (R$)",
+            labels={"payment_type": "Payment Type", "total_revenue": "Payment Value (R$)"},
         )
         st.plotly_chart(fig_pay, use_container_width=True)
 
@@ -245,17 +254,26 @@ def render_sales_analytics(
             x="customer_state",
             y="total_revenue",
             color="avg_delivery_days",
-            title="Top 10 States by Revenue & Avg Delivery Days",
+            title="Top 10 States by Revenue (R$) & Avg Delivery Days",
             labels={
                 "customer_state": "State",
-                "total_revenue": f"Revenue ({currency_symbol})",
+                "total_revenue": "Revenue (R$)",
                 "avg_delivery_days": "Avg Delivery (Days)",
             },
         )
+        fig_reg.update_yaxes(tickprefix="R$ ")
         st.plotly_chart(fig_reg, use_container_width=True)
 
     with st.expander("View Monthly SQL Analytics Table"):
-        st.dataframe(sql_data["monthly"], use_container_width=True)
+        monthly_display = sql_data["monthly"].rename(
+            columns={
+                "purchase_year_month": "Month",
+                "total_orders": "Total Orders",
+                "total_revenue": "Revenue (R$)",
+                "avg_order_value": "Average Order Value (R$)",
+            }
+        )
+        st.dataframe(monthly_display, use_container_width=True)
 
 
 def render_sentiment_intelligence(filtered_sentiment: pd.DataFrame) -> None:
@@ -263,8 +281,10 @@ def render_sentiment_intelligence(filtered_sentiment: pd.DataFrame) -> None:
     st.header("Customer Sentiment Intelligence (Hugging Face DistilBERT)")
     st.info(
         "Predicted sentiment is generated from written Portuguese review text using "
-        "`lxyuan/distilbert-base-multilingual-cased-sentiments-student`. "
-        "Note: Star ratings measure overall order satisfaction, whereas NLP sentiment measures text tone."
+        "`lxyuan/distilbert-base-multilingual-cased-sentiments-student` on a stratified sample "
+        "of 1,501 reviews (out of 42,370 text reviews; 56,040 reviews are star-only) to keep "
+        "local CPU inference fast. Average confidence is softmax probability, not model accuracy, "
+        "and text sentiment is distinct from star ratings."
     )
 
     if filtered_sentiment.empty:
@@ -469,13 +489,6 @@ def main() -> None:
     )
 
     st.sidebar.markdown("---")
-    currency_symbol = st.sidebar.radio(
-        "Display Currency Symbol",
-        options=["₹", "$"],
-        index=0,
-        horizontal=True,
-        help="Primary display uses ₹ (INR symbol); secondary option uses $. Raw Olist dataset values are unscaled.",
-    )
     min_dt = pd.to_datetime(orders_df["order_purchase_timestamp"]).min().to_pydatetime()
     max_dt = pd.to_datetime(orders_df["order_purchase_timestamp"]).max().to_pydatetime()
     date_range = st.sidebar.date_input(
@@ -518,16 +531,19 @@ def main() -> None:
         sentiment_df, selected_cats, selected_sents, selected_scores
     )
 
+    filtered_review_count = int(
+        reviews_df["order_id"].isin(filtered_orders["order_id"]).sum()
+    )
+
     if section == "Executive Overview":
         render_executive_overview(
             filtered_orders,
-            total_reviews_count=len(reviews_df),
-            currency_symbol=currency_symbol,
+            total_reviews_count=filtered_review_count,
         )
     elif section == "Sales & Business Analytics":
         sql_data = load_sql_analytics(order_status=status_param)
         render_sales_analytics(
-            sql_data, status_label=selected_status, currency_symbol=currency_symbol
+            sql_data, status_label=selected_status
         )
     elif section == "Customer Sentiment Intelligence":
         render_sentiment_intelligence(filtered_sentiment)

@@ -104,7 +104,8 @@ ecommerce-customer-intelligence/
 ## 9. Hugging Face Sentiment Analysis
 
 - **Model:** `lxyuan/distilbert-base-multilingual-cased-sentiments-student` (supports Portuguese + 100+ languages; outputs `positive`, `neutral`, `negative`).
-- **Batch Inference (`1,501` stratified Portuguese reviews):** `60.09%` Positive | `6.06%` Neutral | `33.84%` Negative | Avg Confidence: `0.6568`.
+- **Sampling & Batch Inference (`1,501` stratified Portuguese reviews):** Out of `98,410` unique reviews, `42,370` contain written Portuguese text (`56,040` are star-only). A stratified sample of `1,501` reviews across 1★–5★ ratings was processed in batches of 32 for fast local CPU execution (full-dataset inference is supported via `max_reviews=None`).
+- **Results:** `60.09%` Positive | `6.06%` Neutral | `33.84%` Negative | Avg Confidence: `0.6568` *(softmax probability, not model accuracy)*.
 
 ---
 
@@ -122,7 +123,12 @@ ecommerce-customer-intelligence/
 
 ## 11. Dashboard Screenshots
 
-Screenshots of the running Streamlit dashboard will be placed in `screenshots/` during GitHub portfolio preparation (Phase 8).
+Add genuine screenshots of the running Streamlit dashboard (`http://localhost:8501`) into `screenshots/` using these filenames:
+- `screenshots/01_executive_overview.png` — Executive Overview KPIs & monthly trends
+- `screenshots/02_sales_analytics.png` — DuckDB SQL category, payment & regional charts
+- `screenshots/03_sentiment_intelligence.png` — Hugging Face Portuguese sentiment analysis
+- `screenshots/04_ml_insights.png` — Scikit-learn model comparison & confusion matrix
+- `screenshots/05_review_explorer.png` — Privacy-safe Customer Review Explorer
 
 ---
 
@@ -153,8 +159,8 @@ streamlit run app.py --server.headless true
 
 ## 13. Actual Project Findings
 
-- **Delivered Orders:** `96,478` | **Total Revenue:** `₹ 15,422,461.77` | **AOV:** `₹ 159.85` | **Unique Customers:** `96,096`
-- **Top Revenue Category:** `Health Beauty` (`₹ 1,233,131.72`) | **Top Volume Category:** `Bed Bath Table` (`9,272` orders) *(Note: raw Olist dataset amounts are displayed with `₹` for Indian presentation, with `$` selectable in the dashboard sidebar).*
+- **Delivered Orders:** `96,478` | **Total Revenue:** `R$ 15,422,461.77` | **AOV:** `R$ 159.85` | **Unique Customers:** `96,096`
+- **Top Revenue Category:** `Health Beauty` (`R$ 1,233,131.72`) | **Top Volume Category:** `Bed Bath Table` (`9,272` orders) *(All monetary values are in Brazilian Reais, `R$`.)*
 - **Delivery Impact:** 1-star delivered orders averaged `21.36` delivery days vs. `10.67` days for 5-star orders.
 - **Payment Mix:** Credit card drives `78.47%` of delivered revenue; Boleto drives `17.96%`.
 
