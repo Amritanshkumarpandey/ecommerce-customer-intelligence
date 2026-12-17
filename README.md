@@ -123,12 +123,25 @@ ecommerce-customer-intelligence/
 
 ## 11. Dashboard Screenshots
 
-Add genuine screenshots of the running Streamlit dashboard (`http://localhost:8501`) into `screenshots/` using these filenames:
-- `screenshots/01_executive_overview.png` — Executive Overview KPIs & monthly trends
-- `screenshots/02_sales_analytics.png` — DuckDB SQL category, payment & regional charts
-- `screenshots/03_sentiment_intelligence.png` — Hugging Face Portuguese sentiment analysis
-- `screenshots/04_ml_insights.png` — Scikit-learn model comparison & confusion matrix
-- `screenshots/05_review_explorer.png` — Privacy-safe Customer Review Explorer
+### Executive Overview
+![Executive Overview](screenshots/01_executive_overview.png)
+
+### Sales & Business Analytics
+![Sales Analytics](screenshots/02_01_sales_analytics.png)
+![Payment and State Analysis](screenshots/02_02_payment_and_state_analysis.png)
+
+### Customer Sentiment Intelligence
+![Customer Sentiment 1](screenshots/03_01_customer_sentiment.png)
+![Customer Sentiment 2](screenshots/03_02_customer_sentiment.png)
+
+### Machine Learning Insights
+![Machine Learning 1](screenshots/04_01_machine_learning.png)
+![Machine Learning 2](screenshots/04_02_machine_learning.png)
+
+### Customer Review Explorer
+![Review Explorer 1](screenshots/05_01_review_explorer.png)
+![Review Explorer 2](screenshots/05_02_review_explorer.png)
+![Review Explorer 3](screenshots/05_03_review_explorer.png)
 
 ---
 
