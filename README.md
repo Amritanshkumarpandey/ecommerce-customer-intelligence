@@ -153,8 +153,8 @@ streamlit run app.py --server.headless true
 
 ## 13. Actual Project Findings
 
-- **Delivered Orders:** `96,478` | **Total Revenue:** `R$ 15,422,461.77` | **AOV:** `R$ 159.85` | **Unique Customers:** `96,096`
-- **Top Revenue Category:** `Health Beauty` (`R$ 1,233,131.72`) | **Top Volume Category:** `Bed Bath Table` (`9,272` orders)
+- **Delivered Orders:** `96,478` | **Total Revenue:** `₹ 15,422,461.77` | **AOV:** `₹ 159.85` | **Unique Customers:** `96,096`
+- **Top Revenue Category:** `Health Beauty` (`₹ 1,233,131.72`) | **Top Volume Category:** `Bed Bath Table` (`9,272` orders) *(Note: raw Olist dataset amounts are displayed with `₹` for Indian presentation, with `$` selectable in the dashboard sidebar).*
 - **Delivery Impact:** 1-star delivered orders averaged `21.36` delivery days vs. `10.67` days for 5-star orders.
 - **Payment Mix:** Credit card drives `78.47%` of delivered revenue; Boleto drives `17.96%`.
 

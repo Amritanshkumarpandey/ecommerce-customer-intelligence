@@ -136,7 +136,7 @@ def filter_sentiment_dataframe(
 
 
 def render_executive_overview(
-    filtered_orders: pd.DataFrame, total_reviews_count: int
+    filtered_orders: pd.DataFrame, total_reviews_count: int, currency_symbol: str = "₹"
 ) -> None:
     """Section A: Executive Overview KPIs and monthly revenue/order trends."""
     st.header("Executive Overview")
@@ -150,9 +150,9 @@ def render_executive_overview(
     total_cust = int(filtered_orders["customer_unique_id"].nunique())
 
     c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("Total Revenue", f"R$ {total_rev:,.2f}")
+    c1.metric("Total Revenue", f"{currency_symbol} {total_rev:,.2f}")
     c2.metric("Total Orders", f"{total_ord:,}")
-    c3.metric("Average Order Value", f"R$ {aov:,.2f}")
+    c3.metric("Average Order Value", f"{currency_symbol} {aov:,.2f}")
     c4.metric("Total Customers", f"{total_cust:,}")
     c5.metric("Total Reviews", f"{total_reviews_count:,}")
 
@@ -171,9 +171,12 @@ def render_executive_overview(
             monthly,
             x="purchase_year_month",
             y="total_revenue",
-            title="Monthly Revenue Trend (R$)",
+            title=f"Monthly Revenue Trend ({currency_symbol})",
             markers=True,
-            labels={"purchase_year_month": "Month", "total_revenue": "Revenue (R$)"},
+            labels={
+                "purchase_year_month": "Month",
+                "total_revenue": f"Revenue ({currency_symbol})",
+            },
         )
         st.plotly_chart(fig_rev, use_container_width=True)
     with col_right:
@@ -187,7 +190,9 @@ def render_executive_overview(
         st.plotly_chart(fig_ord, use_container_width=True)
 
 
-def render_sales_analytics(sql_data: dict[str, pd.DataFrame], status_label: str) -> None:
+def render_sales_analytics(
+    sql_data: dict[str, pd.DataFrame], status_label: str, currency_symbol: str = "₹"
+) -> None:
     """Section B: DuckDB SQL Business Analytics."""
     st.header(f"Sales & Business Analytics (DuckDB SQL — {status_label})")
 
@@ -199,8 +204,11 @@ def render_sales_analytics(sql_data: dict[str, pd.DataFrame], status_label: str)
             x="category_revenue",
             y="category",
             orientation="h",
-            title="Top 10 Product Categories by Revenue (R$)",
-            labels={"category_revenue": "Revenue (R$)", "category": "Category"},
+            title=f"Top 10 Product Categories by Revenue ({currency_symbol})",
+            labels={
+                "category_revenue": f"Revenue ({currency_symbol})",
+                "category": "Category",
+            },
         )
         fig_cat_rev.update_layout(yaxis={"categoryorder": "total ascending"})
         st.plotly_chart(fig_cat_rev, use_container_width=True)
@@ -240,7 +248,7 @@ def render_sales_analytics(sql_data: dict[str, pd.DataFrame], status_label: str)
             title="Top 10 States by Revenue & Avg Delivery Days",
             labels={
                 "customer_state": "State",
-                "total_revenue": "Revenue (R$)",
+                "total_revenue": f"Revenue ({currency_symbol})",
                 "avg_delivery_days": "Avg Delivery (Days)",
             },
         )
@@ -461,6 +469,13 @@ def main() -> None:
     )
 
     st.sidebar.markdown("---")
+    currency_symbol = st.sidebar.radio(
+        "Display Currency Symbol",
+        options=["₹", "$"],
+        index=0,
+        horizontal=True,
+        help="Primary display uses ₹ (INR symbol); secondary option uses $. Raw Olist dataset values are unscaled.",
+    )
     min_dt = pd.to_datetime(orders_df["order_purchase_timestamp"]).min().to_pydatetime()
     max_dt = pd.to_datetime(orders_df["order_purchase_timestamp"]).max().to_pydatetime()
     date_range = st.sidebar.date_input(
@@ -504,10 +519,16 @@ def main() -> None:
     )
 
     if section == "Executive Overview":
-        render_executive_overview(filtered_orders, total_reviews_count=len(reviews_df))
+        render_executive_overview(
+            filtered_orders,
+            total_reviews_count=len(reviews_df),
+            currency_symbol=currency_symbol,
+        )
     elif section == "Sales & Business Analytics":
         sql_data = load_sql_analytics(order_status=status_param)
-        render_sales_analytics(sql_data, status_label=selected_status)
+        render_sales_analytics(
+            sql_data, status_label=selected_status, currency_symbol=currency_symbol
+        )
     elif section == "Customer Sentiment Intelligence":
         render_sentiment_intelligence(filtered_sentiment)
     elif section == "Machine Learning Insights":
